@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Schematics Checklist</title>
+<style>
+:root{--bg:#f3f2ef;--panel:#fff;--ink:#1d2127;--mute:#6a7078;--line:#d9d8d3;--acc:#e8661c;--accink:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1a1d21;--panel:#23272d;--ink:#e9e7e2;--mute:#9aa0a8;--line:#363b42;--accink:#14100c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1a1d21;--panel:#23272d;--ink:#e9e7e2;--mute:#9aa0a8;--line:#363b42;--accink:#14100c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1120px;margin:0 auto;padding:16px 14px 50px}
+h1{font-size:1.35rem;margin:0 0 2px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 10px;font-size:.85rem}
+.sub a{color:var(--acc)}
+.top{display:flex;gap:10px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:8px}
+.top h1{margin:0;flex:none}
+.top .tools{flex:1 1 360px;justify-content:flex-end}
+.top input[type=search]{max-width:300px}
+.sub{margin:2px 0 0}
+.ttl{flex:2 1 320px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;z-index:5;border-bottom:1px solid var(--line)}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog>i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s}
+.stat{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mute);margin:4px 0 8px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=search]{flex:1 1 160px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:inherit}
+button{padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+label.chk{display:flex;align-items:center;gap:5px;font-size:.85rem;color:var(--mute);white-space:nowrap}
+.tabs{display:flex;gap:6px;margin:12px 0 4px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:8px 12px;color:var(--mute)}
+.tabs button[aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--acc)}
+.tabs .tf{display:inline-block}
+h2{font-size:1rem;margin:16px 0 2px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+h2 small{color:var(--mute);font-weight:400;font-size:.8rem}
+.meta{color:var(--mute);font-size:.8rem;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.tile{text-align:left;padding:7px 9px;position:relative;line-height:1.25;min-height:50px}
+.tile b{display:block;font-weight:600;font-size:.9rem}
+.tile i{display:block;font-style:normal;font-size:.75rem;color:var(--mute)}
+.tile .x{display:block;font-size:.75rem;margin-top:3px;color:var(--mute)}
+.tile.has::after{content:"";position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.tile[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.tile[aria-pressed=true] i,.tile[aria-pressed=true] .x{color:var(--accink);opacity:.85}
+.tile[aria-pressed=true] b{text-decoration:line-through}
+.tile[aria-pressed=true]::after{display:none}
+#farm{display:none;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;padding:6px 12px 10px;font-size:.85rem}
+#farm.show{display:block}
+.fg{border-top:1px solid var(--line);padding:7px 0}
+.fg:first-of-type{border-top:0}
+.fg strong{display:block}
+.fg span{display:block;color:var(--mute)}
+.fg span em{font-style:normal;color:var(--ink)}
+.empty{color:var(--mute);padding:16px 0}
+.wrap{margin-top:4px}
+@media (min-width:900px){
+ .wrap{display:grid;grid-template-columns:1fr 310px;gap:20px;align-items:start}
+ #farm{display:block;position:sticky;top:calc(env(safe-area-inset-top,0px) + 150px);max-height:calc(100vh - 170px);overflow:auto;margin-top:14px}
+ .tabs .tf{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="bar">
+  <div class="top">
+    <div class="ttl">
+      <h1>Schematics Checklist</h1>
+      <p class="sub"><a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vQ96fZ8yhR-4HR_OWfTaczaIBeH8xHK-ILLvu4NutQA9F8vwK5UssWQpMx2DBOTwQRVuWavKRGBNtXl/pubhtml" target="_blank" rel="noopener">Y8S4 sources sheet by dognuttzz</a>. Tap a tile to check it off. An orange dot means a second, non-cache source. Schematics marked All (like Mechanism) show in all three tabs and are one checkmark. Saved locally on your browser.</p>
+    </div>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Search" aria-label="Search">
+    <label class="chk"><input type="checkbox" id="hidedone"> Hide collected</label>
+    <label class="chk"><input type="checkbox" id="det"> Show details</label>
+    <button id="reset">Clear checks</button>
+  </div>
+  </div>
+  <div class="prog"><i id="pbar"></i></div>
+  <div class="stat"><span id="count"></span><span id="pct"></span></div>
+</div>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="wrap">
+  <section id="view"></section>
+  <aside id="farm" aria-label="Farm list"></aside>
+</div>
+</main>
+<script>
+(function(){
+var DATA=[{"cache": "Starter Pack Gear Schematic", "chance": "20.00%", "cost": "7", "via": ["Prototype Requisition Vendor"], "items": [{"n": "Patch Job", "t": "Brandset All", "x": "Exp 0", "s": ["(Replace) Skill Repair 15.0%"], "also": []}, {"n": "Shelter", "t": "Brandset All", "x": "Exp 0", "s": ["(Replace) Hazard Protection 7.5%"], "also": []}, {"n": "Payout", "t": "Gearset All", "x": "Exp 0", "s": ["(Replace) Critical Damage 9.0%"], "also": []}, {"n": "Boxcars", "t": "Gearset All", "x": "Exp 0", "s": ["(Replace) Critical Chance 4.5%"], "also": []}, {"n": "Vouchsafe", "t": "Gearset All", "x": "Exp 0", "s": ["(Replace) Hazard Protection 7.5%"], "also": []}]}, {"cache": "Starter Pack Weapon Schematic", "chance": "25.00%", "cost": "7", "via": ["Prototype Requisition Vendor"], "items": [{"n": "Spitfire", "t": "Weapon All", "x": "Exp 0", "s": ["(Add) Rate of Fire 2.5%"], "also": []}, {"n": "Rocksteady", "t": "Weapon All", "x": "Exp 0", "s": ["(Increase) Value 70.0%", "(Increase) Value 70.0%"], "also": []}, {"n": "Snipe Hunt", "t": "Weapon All", "x": "Exp 0", "s": ["(Replace) Critical Damage 7.5%"], "also": []}, {"n": "Birder", "t": "Weapon All", "x": "Exp 0", "s": ["(Replace) Critical Chance 7.2%"], "also": []}]}, {"cache": "Advanced Gear Schematic", "chance": "7.69%", "cost": "20", "via": ["Prototype Requisition Vendor", "DZ Vendors", "Completion: Countdown (Heroic)"], "items": [{"n": "Jackpot", "t": "Brandset All", "x": "Exp 10", "s": ["(Replace) Critical Damage 13.5%", "(Replace) Critical Chance 6.80%"], "also": []}, {"n": "Blast Shield", "t": "Brandset All", "x": "Exp 10", "s": ["(Add) Explosive Resistance 2.6%"], "also": []}, {"n": "Tribulation", "t": "Brandset All", "x": "Exp 10", "s": ["(Add) Status Effects 2.6%"], "also": []}, {"n": "Blackjack", "t": "Gearset All", "x": "Exp 10", "s": ["(Add) Crit Damage 2.6%"], "also": []}, {"n": "Vigor", "t": "Gearset All", "x": "Exp 10", "s": ["(Add) Health 4260.0"], "also": []}, {"n": "Blue Collar", "t": "Gearset All", "x": "Exp 10", "s": ["(Replace) Protection from Elites 3.0%", "(Increase) Value 80.00%"], "also": []}, {"n": "Margins", "t": "Gearset All", "x": "Exp 10", "s": ["(Replace) Skill Efficiency 3.8%", "(Increase) Value 80.00%"], "also": []}, {"n": "Deep Pockets", "t": "Gearset Backpack", "x": "Exp 10", "s": ["(Add) Armor 38250.0", "(Replace) Magazine Size 6.00%"], "also": ["Completion: Dark Hours (100%)"]}, {"n": "Last Bastion", "t": "Gearset Chest", "x": "Exp 10", "s": ["(Add) Armor 38250.0", "(Replace) Incoming Repairs 9.40%"], "also": ["Completion: Space Administration HQ (Legendary) (100%)"]}, {"n": "Steady Grip", "t": "Gearset Gloves", "x": "Exp 10", "s": ["(Add) Armor 38250.0", "(Replace) Weapon Handling 9.00%"], "also": ["Completion: Paradise Lost (100%)"]}, {"n": "Ready Response", "t": "Gearset Holster", "x": "Exp 10", "s": ["(Add) Armor 38250.0", "(Replace) Swap Speed 6.80%"], "also": ["Completion: Broken Rain (100%)"]}, {"n": "Tuner", "t": "Gearset Kneepads", "x": "Exp 10", "s": ["(Add) Armor 38250.0", "(Replace) Augment Efficiency 12.00%"], "also": ["Completion: ViewPoint Museum (Legendary) (100%)"]}, {"n": "Blight Ward", "t": "Gearset Mask", "x": "Exp 10", "s": ["(Add) Armor 38250.0", "(Replace) Hazard Protection 11.30%"], "also": ["Completion: Iron Horse (100%)"]}]}, {"cache": "Advanced Weapon Schematic", "chance": "7.69%", "cost": "20", "via": ["Prototype Requisition Vendor", "DZ Vendors", "Completion: Retaliation (Heroic)"], "items": [{"n": "Reliant", "t": "Weapon All", "x": "Exp 10", "s": ["(Replace) Critical Damage 11.3%", "(Increase) Value 80.0%"], "also": []}, {"n": "Tilt", "t": "Weapon All", "x": "Exp 10", "s": ["(Replace) Critical Chance 10.8%", "(Increase) Value 80.0%"], "also": []}, {"n": "Rifleman", "t": "Weapon All", "x": "Exp 10", "s": ["(Add) Critical Damage 6.8%"], "also": []}, {"n": "Buzzsaw", "t": "Weapon All", "x": "Exp 10", "s": ["(Add) Swap Speed 10.5%", "(Replace) Status Effects 27.0%"], "also": []}, {"n": "Knightfall", "t": "Weapon All", "x": "Exp 10", "s": ["(Add) Damage to Armor 3.8%", "(Increase) Value 80.0%"], "also": []}, {"n": "Exposure", "t": "Weapon All", "x": "Exp 10", "s": ["(Add) Damage to Target Out of Cover 6.8%"], "also": []}, {"n": "Bountiful Assault", "t": "Weapon Assault", "x": "Exp 10", "s": ["(Add) AR Damage 10.5%", "(Replace) Magazine Size 14.0%"], "also": ["Completion: Tidal Basin (Legendary) (100%)"]}, {"n": "Swift Suppression", "t": "Weapon LMG", "x": "Exp 10", "s": ["(Add) LMG Damage 10.5%", "(Replace) Reload Speed 13.5%"], "also": ["Completion: Manning National Zoo (Legendary) (100%)"]}, {"n": "Steady Precision", "t": "Weapon MMR", "x": "Exp 10", "s": ["(Add) MMR Damage 10.5%", "(Replace) Stability 13.5%"], "also": ["Completion: Grand Washington Hotel (Legendary) (100%)"]}, {"n": "Vampire Draw", "t": "Weapon Pistol", "x": "Exp 10", "s": ["(Add) Pistol Damage 10.5%", "(Replace) Armor on Kill 21302.0"], "also": ["Completion: Air & Space Museum (Legendary) (100%)"]}, {"n": "Prickly Sting", "t": "Weapon Rifle", "x": "Exp 10", "s": ["(Add) Rifle Damage 10.5%", "(Replace) Headshot Damage 11.3%"], "also": ["Completion: Capitol Building (Legendary) (100%)"]}, {"n": "Bountiful Breach", "t": "Weapon Shotgun", "x": "Exp 10", "s": ["(Add) Shotgun Damage 10.5%", "(Replace) Magazine Size 14.0%"], "also": ["Completion: Roosevelt Island (Legendary) (100%)"]}, {"n": "Violent Rush", "t": "Weapon SMG", "x": "Exp 10", "s": ["(Add) SMG Damage 10.5%", "(Replace) Critical Damage 11.3%"], "also": ["Completion: District Union Arena (Legendary) (100%)"]}]}, {"cache": "Experimental Group A Schematic", "chance": "9.09%", "cost": "39", "via": ["Prototype Requisition Vendor", "DZ Vendors"], "items": [{"n": "Safeguard", "t": "Brandset All", "x": "Exp 30", "s": ["(Add) Hazard Protection 3.5%", "(Increase) Value 100.00%"], "also": []}, {"n": "Working Class", "t": "Brandset All", "x": "Exp 30", "s": ["(Replace) Protection from Elites 4.0%", "(Replace) Hazard Protection 15.00%"], "also": []}, {"n": "Optimizer", "t": "Brandset All", "x": "Exp 30", "s": ["(Add) Augment Efficiency 6.0%", "(Add) Critical Damage 3.50%"], "also": []}, {"n": "Backup", "t": "Gearset All", "x": "Exp 30", "s": ["(Add) Skill Repair 7.0%", "(Replace) Skill Efficiency 5.00%", "(Increase) Value 100.00%"], "also": ["Guardian: Rick (30%)"]}, {"n": "Braincase", "t": "Weapon All", "x": "Exp 30", "s": ["(Add) Headshot Damage 9.0%", "(Add) Headshot Damage 9.0%"], "also": []}, {"n": "Elegance", "t": "Weapon All", "x": "Exp 30", "s": ["(Add) Weapon Handling 8.0%", "(Add) Magazine Size 11.0%"], "also": []}, {"n": "Castigation", "t": "Weapon All", "x": "Exp 30", "s": ["(Add) Damage to Armor 5.0%", "(Replace) Damage to Target Out of Cover 12%", "(Increase) Value 100.00%"], "also": ["Guardian: Hollow (30%)"]}, {"n": "Defiance", "t": "Weapon All", "x": "Exp 30", "s": ["(Add) Protection from Elites 8.0%", "(Replace) Hazard Protection 36.0%", "(Increase) Value 100.00%"], "also": ["Guardian: Mire (30%)"]}, {"n": "Swift Assault", "t": "Weapon Assault", "x": "Exp 30", "s": ["(Add) Swap Speed 14.0%", "(Add) Skill Haste 9.0%"], "also": []}, {"n": "Healthy Suppression", "t": "Weapon LMG", "x": "Exp 30", "s": ["(Add) Armor Regen 4163.0", "(Add) Hazard Protection 9.0%"], "also": []}, {"n": "Hazmat Rush", "t": "Weapon SMG", "x": "Exp 30", "s": ["(Add) Rate of Fire 5.0%", "(Add) Hazard Protection 9.0%"], "also": []}]}, {"cache": "Experimental Group B Schematic", "chance": "9.09%", "cost": "39", "via": ["Prototype Requisition Vendor", "DZ Vendors"], "items": [{"n": "Apogee", "t": "All", "x": "Exp 30", "s": ["(Increase) Value 80.00%", "(Increase) Value 80.00%", "(Increase) Value 80.00%"], "also": ["Guardian: Thorn (30%)"]}, {"n": "Mechanism", "t": "All", "x": "Exp 30", "s": ["(Increase) Value 100.00%", "(Increase) Value 100.00%"], "also": ["Guardian: Vulture (30%)"]}, {"n": "Harvester", "t": "Brandset All", "x": "Exp 30", "s": ["(Add) Armor on Kill 5680.0", "(Replace) Incoming Repairs 12.50%", "(Increase) Value 100.00%"], "also": ["Guardian: Specter (30%)"]}, {"n": "Supercharge", "t": "Gearset All", "x": "Exp 30", "s": ["(Add) Skill Damage 3.5%"], "also": []}, {"n": "Nimble", "t": "Gearset All", "x": "Exp 30", "s": ["(Replace) Weapon Handling 12.0%", "(Replace) Headshot Damage 15.00%"], "also": []}, {"n": "Cornucopia", "t": "Weapon All", "x": "Exp 30", "s": ["(Add) Rate of Fire 5.0%", "(Replace) Magazine Size 11.0%"], "also": []}, {"n": "Affliction", "t": "Weapon All", "x": "Exp 30", "s": ["(Add) Status Effects 9.0%", "(Add) Skill Efficiency 9.0%"], "also": []}, {"n": "Furious Precision", "t": "Weapon MMR", "x": "Exp 30", "s": ["(Add) Accuracy 11.0%", "(Add) Rate of Fire 5.0%"], "also": []}, {"n": "Brave Draw", "t": "Weapon Pistol", "x": "Exp 30", "s": ["(Add) Protection from Elites 8.0%", "(Add) Headshot Damage 9.0%"], "also": []}, {"n": "Precise Sting", "t": "Weapon Rifle", "x": "Exp 30", "s": ["(Add) Accuracy 11.0%", "(Add) Stability 11.0%"], "also": []}, {"n": "Reaching Breach", "t": "Weapon Shotgun", "x": "Exp 30", "s": ["(Add) Reload Speed 11.0%", "(Add) Optimal Range 28.0%"], "also": []}]}, {"cache": "General Weapon Talent Schematic", "chance": "", "cost": "7", "via": ["Talent cache"], "items": [{"n": "Ranger", "t": "Weapon Talent All", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Future Perfect", "t": "Weapon Talent All", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Killer", "t": "Weapon Talent All", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Optimist", "t": "Weapon Talent All", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Breadbasket", "t": "Weapon Talent All", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Close & Personal", "t": "Weapon Talent All", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Eyeless", "t": "Weapon Talent All", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Fast Hands", "t": "Weapon Talent All", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Flatline", "t": "Weapon Talent All", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Head Scratcher", "t": "Weapon Talent All", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Ignited", "t": "Weapon Talent All", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "In Sync", "t": "Weapon Talent All", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Immobilize", "t": "Weapon Talent All", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Perpetuation", "t": "Weapon Talent All", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Preservation", "t": "Weapon Talent All", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Pressure Point", "t": "Weapon Talent All", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Reformation", "t": "Weapon Talent All", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Sadist", "t": "Weapon Talent All", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Sledgehammer", "t": "Weapon Talent All", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Soft Spot", "t": "Weapon Talent All", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Spike", "t": "Weapon Talent All", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Stabilize", "t": "Weapon Talent All", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Steady Handed", "t": "Weapon Talent All", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Strained", "t": "Weapon Talent All", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Streamline", "t": "Weapon Talent All", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Thunder Strike", "t": "Weapon Talent All", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Vindictive", "t": "Weapon Talent All", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}], "id": "Talents: Weapon All"}, {"cache": "Assault Rifle Talent Schematic", "chance": "", "cost": "7", "via": ["Talent cache"], "items": [{"n": "Measured", "t": "Weapon Talent Assault", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Back and Forth", "t": "Weapon Talent Assault", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Boiling Point", "t": "Weapon Talent Assault", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Near Sighted", "t": "Weapon Talent Assault", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "On Empty", "t": "Weapon Talent Assault", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Overflowing", "t": "Weapon Talent Assault", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Precision Strike", "t": "Weapon Talent Assault", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}], "id": "Talents: Weapon Assault"}, {"cache": "SMG Talent Schematic", "chance": "", "cost": "7", "via": ["Talent cache"], "items": [{"n": "Back and Forth", "t": "Weapon Talent SMG", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Boiling Point", "t": "Weapon Talent SMG", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Measured", "t": "Weapon Talent SMG", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Outsider", "t": "Weapon Talent SMG", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Unwavering", "t": "Weapon Talent SMG", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}], "id": "Talents: Weapon SMG"}, {"cache": "LMG Talent Schematic", "chance": "", "cost": "7", "via": ["Talent cache"], "items": [{"n": "Back and Forth", "t": "Weapon Talent LMG", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Boiling Point", "t": "Weapon Talent LMG", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Frenzy", "t": "Weapon Talent LMG", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Measured", "t": "Weapon Talent LMG", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Overwhelm", "t": "Weapon Talent LMG", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Precision Strike", "t": "Weapon Talent LMG", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Unhinged", "t": "Weapon Talent LMG", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}], "id": "Talents: Weapon LMG"}, {"cache": "Rifle Talent Schematic", "chance": "", "cost": "7", "via": ["Talent cache"], "items": [{"n": "Back and Forth", "t": "Weapon Talent Rifle", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Behind You", "t": "Weapon Talent Rifle", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Boomerang", "t": "Weapon Talent Rifle", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Determined", "t": "Weapon Talent Rifle", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Lucky Shot", "t": "Weapon Talent Rifle", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Precision Strike", "t": "Weapon Talent Rifle", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Rifleman", "t": "Weapon Talent Rifle", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}], "id": "Talents: Weapon Rifle"}, {"cache": "Marksman Rifle Talent Schematic", "chance": "", "cost": "7", "via": ["Talent cache"], "items": [{"n": "Back and Forth", "t": "Weapon Talent Marksman", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Behind You", "t": "Weapon Talent Marksman", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Determined", "t": "Weapon Talent Marksman", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "First Blood", "t": "Weapon Talent Marksman", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Lucky Shot", "t": "Weapon Talent Marksman", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Naked", "t": "Weapon Talent Marksman", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Precision Strike", "t": "Weapon Talent Marksman", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}], "id": "Talents: Weapon Marksman"}, {"cache": "Shotgun Talent Schematic", "chance": "", "cost": "7", "via": ["Talent cache"], "items": [{"n": "Back and Forth", "t": "Weapon Talent Shotgun", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Brazen", "t": "Weapon Talent Shotgun", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Pummel", "t": "Weapon Talent Shotgun", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Pumped Up", "t": "Weapon Talent Shotgun", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}], "id": "Talents: Weapon Shotgun"}, {"cache": "Pistol Talent Schematic", "chance": "", "cost": "7", "via": ["Talent cache"], "items": [{"n": "Determined", "t": "Weapon Talent Pistol", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Finisher", "t": "Weapon Talent Pistol", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Lucky Shot", "t": "Weapon Talent Pistol", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Salvage", "t": "Weapon Talent Pistol", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}], "id": "Talents: Weapon Pistol"}, {"cache": "Body Armor Talent Schematic", "chance": "", "cost": "7", "via": ["Talent cache"], "items": [{"n": "Unbreakable", "t": "Brandset Talent Chest", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Skilled", "t": "Brandset Talent Chest", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Vanguard", "t": "Brandset Talent Chest", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Headhunter", "t": "Brandset Talent Chest", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Glass Cannon", "t": "Brandset Talent Chest", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Braced", "t": "Brandset Talent Chest", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Efficient", "t": "Brandset Talent Chest", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Empathic Resolve", "t": "Brandset Talent Chest", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Entrench", "t": "Brandset Talent Chest", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Explosive Delivery", "t": "Brandset Talent Chest", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Focus", "t": "Brandset Talent Chest", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Gunslinger", "t": "Brandset Talent Chest", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Kinetic Momentum", "t": "Brandset Talent Chest", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Mad Bomber", "t": "Brandset Talent Chest", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Intimidate", "t": "Brandset Talent Chest", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Obliterate", "t": "Brandset Talent Chest", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Overwatch", "t": "Brandset Talent Chest", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Protected Reload", "t": "Brandset Talent Chest", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Reassigned", "t": "Brandset Talent Chest", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Spark", "t": "Brandset Talent Chest", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Spotter", "t": "Brandset Talent Chest", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Tag Team", "t": "Brandset Talent Chest", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Tamper Proof", "t": "Brandset Talent Chest", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Trauma", "t": "Brandset Talent Chest", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}], "id": "Talents: Brandset Chest"}, {"cache": "Backpack Talent Schematic", "chance": "", "cost": "7", "via": ["Talent cache"], "items": [{"n": "Calculated", "t": "Brandset Talent Backpack", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Bloodsucker", "t": "Brandset Talent Backpack", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Creeping Death", "t": "Brandset Talent Backpack", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Adrenaline Rush", "t": "Brandset Talent Backpack", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Opportunistic", "t": "Brandset Talent Backpack", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Clutch", "t": "Brandset Talent Backpack", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Combined Arms", "t": "Brandset Talent Backpack", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Companion", "t": "Brandset Talent Backpack", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Composure", "t": "Brandset Talent Backpack", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Concussion", "t": "Brandset Talent Backpack", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Energize", "t": "Brandset Talent Backpack", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Galvanize", "t": "Brandset Talent Backpack", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Leadership", "t": "Brandset Talent Backpack", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Overclock", "t": "Brandset Talent Backpack", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Protector", "t": "Brandset Talent Backpack", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Safeguard", "t": "Brandset Talent Backpack", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Shock and Awe", "t": "Brandset Talent Backpack", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Tech Support", "t": "Brandset Talent Backpack", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Unstoppable Force", "t": "Brandset Talent Backpack", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Versatile", "t": "Brandset Talent Backpack", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Vigilance", "t": "Brandset Talent Backpack", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}, {"n": "Wicked", "t": "Brandset Talent Backpack", "x": "Talent", "s": ["Replaces the talent slot"], "also": []}], "id": "Talents: Brandset Backpack"}];
+var KEY='div2-schematics-v1',S={checked:{},hideDone:false,details:false,tab:'w'};
+var $=function(i){return document.getElementById(i)};
+var mq=window.matchMedia('(min-width:900px)');
+try{var r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function key(t,i){return (t.id||t.cache)+'|'+i.n}
+function inCat(i,k){if(i.t==='All')return true;return k==='w'?/^Weapon/.test(i.t):k==='b'?/^Brandset/.test(i.t):/^Gearset/.test(i.t)}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+$('q').addEventListener('input',render);
+$('hidedone').addEventListener('change',function(){S.hideDone=this.checked;save();render();});
+$('det').addEventListener('change',function(){S.details=this.checked;save();render();});
+$('reset').addEventListener('click',function(){if(confirm('Clear every checkmark?')){S.checked={};save();render();}});
+mq.addEventListener&&mq.addEventListener('change',render);
+
+function farmNode(){
+  var f={},total=0,box=el('div');
+  DATA.forEach(function(t){t.items.forEach(function(i){
+    if(S.checked[key(t,i)]||!i.also.length)return;
+    total++;(f[i.t]=f[i.t]||[]).push(i);
+  });});
+  box.appendChild(el('h2','','Farm these sources')).appendChild(el('small','',total+' unchecked'));
+  var cb=document.createDocumentFragment(),any=false;
+  DATA.forEach(function(t){
+    if(!t.cost)return;
+    var k=t.items.filter(function(i){return !S.checked[key(t,i)]}).length;
+    if(!k)return;any=true;
+    var c=parseInt(t.cost,10)||0,g=el('div','fg');
+    g.appendChild(el('strong','',t.cache));
+    g.appendChild(el('span','',k+' missing'));
+    if(c)g.appendChild(el('span','','Total cost '+(k*c)+' tokens ('+c+' each)'));
+    cb.appendChild(g);
+  });
+  if(any){box.appendChild(el('h2','','Remaining caches'));box.appendChild(cb);}
+  var names=Object.keys(f).sort();
+  if(!names.length){box.appendChild(el('p','empty','Every schematic with a second source is collected.'));return box;}
+  names.forEach(function(n){
+    f[n].forEach(function(i){
+      var g=el('div','fg');g.appendChild(el('strong','',i.n));
+      g.appendChild(el('span','',n+' · '+i.also.join(', ')));
+      box.appendChild(g);
+    });
+  });
+  return box;
+}
+
+function render(){
+  var q=$('q').value.trim().toLowerCase(),tab=S.tab;
+  if(tab==='f'&&mq.matches)tab='g';
+  $('hidedone').checked=!!S.hideDone;$('det').checked=!!S.details;
+  var tot=0,done=0,c={g:[0,0],w:[0,0],b:[0,0]};
+  DATA.forEach(function(t){t.items.forEach(function(i){
+    var on=!!S.checked[key(t,i)];tot++;if(on)done++;
+    ['w','b','g'].forEach(function(k){if(inCat(i,k)){c[k][1]++;if(on)c[k][0]++;}});
+  });});
+  var tabs=$('tabs');tabs.innerHTML='';
+  [['w','Weapons',c.w],['b','Brandset',c.b],['g','Gearset',c.g],['f','Farm list',null]].forEach(function(d){
+    var b=el('button',d[0]==='f'?'tf':'',d[1]+(d[2]?' '+d[2][0]+'/'+d[2][1]:''));
+    b.setAttribute('role','tab');b.setAttribute('aria-selected',tab===d[0]);
+    b.addEventListener('click',function(){S.tab=d[0];save();render();});
+    tabs.appendChild(b);
+  });
+  var farm=$('farm');farm.innerHTML='';farm.appendChild(farmNode());
+  farm.classList.toggle('show',tab==='f'&&!mq.matches);
+  var v=$('view');v.innerHTML='';
+  if(tab==='f'){v.classList.add('hide');v.style.display='none';}
+  else{
+    v.style.display='';var shown=0;
+    DATA.forEach(function(t){
+      var items=t.items.filter(function(i){
+        if(!inCat(i,tab))return false;
+        if(S.hideDone&&S.checked[key(t,i)])return false;
+        if(q&&(i.n+' '+i.t+' '+i.s.join(' ')+' '+i.also.join(' ')+' '+t.cache).toLowerCase().indexOf(q)<0)return false;
+        return true;
+      });
+      if(!items.length)return;
+      shown+=items.length;
+      var all=t.items.filter(function(i){return inCat(i,tab)}),d=all.filter(function(i){return S.checked[key(t,i)]}).length;
+      var h=el('h2','',t.cache);h.appendChild(el('small','',d+' / '+all.length));v.appendChild(h);
+      v.appendChild(el('p','meta',t.via.join(', ')+(t.cost?' · '+t.cost+' tokens per cache':'')));
+      var g=el('div','grid');
+      items.forEach(function(i){
+        var on=!!S.checked[key(t,i)],b=el('button','tile'+(i.also.length?' has':''));
+        b.setAttribute('aria-pressed',on);
+        b.title=[i.t,i.x].concat(i.s,i.also.length?['Also: '+i.also.join(', ')]:[]).join(' | ');
+        b.appendChild(el('b','',i.n));b.appendChild(el('i','',i.t+(S.details?' · '+i.x:'')));
+        if(S.details){
+          if(i.s.length)b.appendChild(el('span','x',i.s.join(' / ')));
+          if(i.also.length)b.appendChild(el('span','x','Also: '+i.also.join(', ')));
+        }
+        b.addEventListener('click',function(){var k=key(t,i);if(S.checked[k])delete S.checked[k];else S.checked[k]=1;save();render();});
+        g.appendChild(b);
+      });
+      v.appendChild(g);
+    });
+    if(!shown)v.appendChild(el('p','empty','Nothing to show here.'));
+  }
+  tot=c.w[1]+c.b[1]+c.g[1];done=c.w[0]+c.b[0]+c.g[0];$('count').textContent=done+' of '+tot+' collected';
+  var p=tot?Math.round(done/tot*100):0;$('pct').textContent=p+'%';$('pbar').style.width=p+'%';
+}
+render();
+})();
+</script>
+</body>
+</html>
