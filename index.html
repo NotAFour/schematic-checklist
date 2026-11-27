@@ -169,7 +169,7 @@ function render(){
       shown+=items.length;
       var all=t.items.filter(function(i){return inCat(i,tab)}),d=all.filter(function(i){return S.checked[key(t,i)]}).length;
       var h=el('h2','',t.cache);h.appendChild(el('small','',d+' / '+all.length));v.appendChild(h);
-      v.appendChild(el('p','meta',t.via.join(', ')+(t.cost?' · '+t.cost+' tokens per cache':'')+(t.bundle?' · buying 1 cache gives all':'')));
+      v.appendChild(el('p','meta',t.via.join(', ')+(t.cost?' · '+t.cost+' prototype credits/cache':'')+(t.bundle?' · buying 1 cache gives all':'')));
       var g=el('div','grid');
       items.forEach(function(i){
         var on=!!S.checked[key(t,i)],b=el('button','tile'+(i.also.length?' has':''));
